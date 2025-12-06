@@ -1,0 +1,104 @@
+/* --- ACCESSIBILITY TOOLS MAIN STYLES (vertical & centered) --- */
+
+.accessibility-bar {
+    position: fixed;
+    right: 15px; /* Separación del borde derecho */
+    z-index: 9999;
+    
+    top: 50%;
+    transform: translateY(-50%); 
+    
+    padding: 10px;
+    background-color: #34495e; 
+    border: 1px solid #2c3e50;
+    border-radius: 8px; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+}
+
+/* Estilo de los botones en modo NORMAL */
+.accessibility-bar button {
+    background-color: white; 
+    color: #3483FA; /* Azul de ML para el icono */
+    border: none;
+    width: 40px; 
+    height: 40px; 
+    padding: 0;
+    cursor: pointer;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* WCAG: Focus y Hover */
+.accessibility-bar button:hover,
+.accessibility-bar button:focus {
+    background-color: #e0e0e0;
+    border-color: #888;
+    outline: 2px solid #3483FA; 
+    outline-offset: 2px;
+}
+
+.accessibility-bar button.active-tool {
+    background-color: #3483FA; /* Azul de ML */
+    color: white;
+}
+
+.accessibility-bar button svg {
+    pointer-events: none; 
+    fill: currentColor; 
+}
+
+
+
+
+body.high-contrast {
+    background-color: black !important;
+    color: white !important; 
+}
+
+body.high-contrast *,
+body.high-contrast p,
+body.high-contrast span,
+body.high-contrast div,
+body.high-contrast h1,
+body.high-contrast h2,
+body.high-contrast h3,
+body.high-contrast h4 {
+    background-color: black !important;
+    color: white !important;
+    border-color: yellow !important;
+    box-shadow: none !important;
+}
+
+body.high-contrast .accessibility-bar button svg {
+    fill: yellow !important; 
+}
+
+body.high-contrast a,
+body.high-contrast .nav-menu a {
+    color: yellow !important;
+    background-color: black !important;
+    text-decoration: underline; 
+}
+
+body.high-contrast .accessibility-bar {
+    background-color: black !important;
+    border: 2px solid yellow !important;
+}
+
+body.high-contrast .accessibility-bar button {
+    background-color: black !important;
+    color: yellow !important;
+    border: 1px solid white !important;
+}
+
+body.high-contrast .mega-menu-container,
+body.high-contrast .mega-menu-content,
+body.high-contrast .mega-menu-sidebar {
+    background-color: black !important;
+}

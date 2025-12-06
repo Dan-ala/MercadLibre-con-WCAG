@@ -1,0 +1,252 @@
+/* --- Main Container --- */
+.navbar2 {
+    background-color: #FFE600;
+    /* Removed fixed height to allow content to dictate size */
+    padding-bottom: 12px; 
+    font-family: "Proxima Nova", -apple-system, "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
+}
+
+/* --- Left Column --- */
+.nav-logo {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Location Styles */
+.location-box {
+    cursor: pointer;
+    border: 1px solid transparent;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.location-box:hover {
+    border-color: rgba(0,0,0,0.1);
+}
+
+.location-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1; /* Keeps text lines close together */
+}
+
+.loc-line-1 {
+    font-size: 12px;
+    color: rgba(51,51,51,0.6);
+}
+
+.loc-line-2 {
+    font-size: 14px;
+    color: #333;
+}
+
+/* --- Middle Column --- */
+.nav-search-input {
+    box-shadow: 0 1px 2px 0 rgba(0,0,0,.2);
+    border: none;
+    border-radius: 2px;
+    padding: 10px 15px;
+}
+
+.nav-search-input::placeholder {
+    color: #bfbfbf;
+}
+
+.btn-search {
+    background-color: white;
+    border: none;
+    border-left: 1px solid #e6e6e6; /* Divider line */
+    box-shadow: 0 1px 2px 0 rgba(0,0,0,.2);
+    padding: 0 12px;
+}
+
+/* Menu Links */
+.nav-menu a {
+    color: rgba(51,51,51,0.6);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-menu a:hover {
+    color: #333;
+}
+
+/* --- Right Column --- */
+.user-menu a {
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* --- Navigation Link and Button Base Styles --- */
+.nav-menu a, .nav-link-btn {
+    color: rgba(51,51,51,0.6);
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    position: relative; /* Needed for positioning the menu */
+}
+
+.nav-link-btn:hover, .nav-link-btn.active, .nav-link-btn:focus {
+    color: #333;
+    /* Ensure a clear focus indication for accessibility */
+    outline: 2px solid #3483FA;
+    outline-offset: 2px;
+}
+
+.dropdown-arrow {
+    font-size: 10px;
+    margin-left: 4px;
+    opacity: 0.5;
+}
+
+/* --- MEGA MENU CONTAINER --- */
+.nav-item-dropdown {
+    /* Ensures the absolute menu stays relative to this list item */
+    position: relative; 
+}
+
+.mega-menu-container {
+    /* Positioning to float over content */
+    position: absolute;
+    top: 35px; /* Adjust based on navbar height */
+    left: -20px; /* Adjust to align with the nav link */
+    
+    width: 800px; /* Width for the two-column structure */
+    height: 450px;
+    
+    background: white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+    border-radius: 4px;
+    display: flex; /* Key to creating the sidebar and content column */
+    z-index: 1000;
+    overflow: hidden;
+}
+
+/* The little triangle pointer */
+.mega-menu-container::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 40px; 
+    width: 0; 
+    height: 0; 
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #333; /* Color matches sidebar */
+}
+
+/* --- LEFT SIDEBAR: Main Categories --- */
+.mega-menu-sidebar {
+    width: 240px;
+    background-color: #333;
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    overflow-y: auto;
+}
+
+.sidebar-item {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: white;
+    text-align: left;
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* WCAG: Visual indication of active/selected item */
+.sidebar-item.active, 
+.sidebar-item:hover, 
+.sidebar-item:focus {
+    background-color: #3483FA; /* Mercado Libre Blue */
+    color: white;
+    outline: none; /* Focus handled by background change */
+}
+
+.arrow-right {
+    display: none;
+}
+
+.sidebar-item.active .arrow-right {
+    display: block;
+}
+
+/* --- RIGHT CONTENT AREA: Subcategories --- */
+.mega-menu-content {
+    flex-grow: 1;
+    padding: 30px;
+    background-color: white;
+    overflow-y: auto;
+}
+
+.content-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.content-grid {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.content-column {
+    flex: 1 1 30%; /* Allows 3 columns of sub-categories to fit */
+    min-width: 150px;
+}
+
+.content-column h4 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.content-column ul, .simple-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.content-column ul li a, .simple-list li a {
+    text-decoration: none;
+    color: #666;
+    font-size: 14px;
+    line-height: 2;
+    display: block;
+}
+
+.content-column ul li a:hover, .simple-list li a:hover {
+    color: #3483FA;
+}
+
+/* --- Existing Search Bar Styles (Keep these) --- */
+.nav-search-input {
+    box-shadow: 0 1px 2px 0 rgba(0,0,0,.2);
+    border: none;
+    border-radius: 2px;
+    padding: 10px 15px;
+}
+
+.nav-search-input::placeholder {
+    color: #bfbfbf;
+}
+
+.btn-search {
+    background-color: white;
+    border: none;
+    border-left: 1px solid #e6e6e6; 
+    box-shadow: 0 1px 2px 0 rgba(0,0,0,.2);
+    padding: 0 12px;
+}
